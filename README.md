@@ -801,48 +801,6 @@ git branch -r
 
 **Description:** Displays remote-tracking branches.
 
----
-
-# 21. Git Checkout vs Git Switch
-
-Both commands can be used to switch branches.
-
-### Using git checkout
-
-```bash
-git checkout feature-login
-```
-
-**Description:** Switches to the specified branch.
-
-### Using git switch
-
-```bash
-git switch feature-login
-```
-
-**Description:** Switches to the specified branch.
-
-### Create and Switch Using Checkout
-
-```bash
-git checkout -b feature-login
-```
-
-**Description:** Creates a new branch and switches to it.
-
-### Difference
-
-| git checkout | git switch |
-|---|---|
-| Older, multifunctional command. | Modern command dedicated to branch switching. |
-| Can switch branches. | Switches branches. |
-| Can create branches using `-b`. | Can create branches using `-c`. |
-| Can restore files from commits. | Does not handle general file restoration. |
-
-**Note:** `git switch` is generally easier to understand when learning branch management.
-
----
 
 # 22. Working with Branches – Practical Example
 
@@ -987,69 +945,6 @@ git push origin --delete feature-login
 ```
 
 **Description:** Deletes the feature branch from the remote GitHub repository.
-
----
-
-# 24. Types of Git Merge
-
-Git generally performs two common types of merges.
-
-### 1. Fast-Forward Merge
-
-A fast-forward merge happens when the target branch has no new commits since the feature branch was created.
-
-Git simply moves the target branch pointer forward.
-
-Example:
-
-Before merging:
-
-```text
-A---B---C  main
-         \
-          D---E  feature-login
-```
-
-After fast-forward merging:
-
-```text
-A---B---C---D---E  main
-```
-
-No separate merge commit is required.
-
-### 2. Three-Way Merge
-
-A three-way merge happens when both branches have new commits after they diverged from their common ancestor.
-
-Git uses:
-- The common ancestor commit.
-- The latest commit of the current branch.
-- The latest commit of the branch being merged.
-
-Example:
-
-Before merging:
-
-```text
-        C---D  main
-       /
-A---B
-       \
-        E---F  feature-login
-```
-
-After merging:
-
-```text
-        C---D
-       /     \
-A---B         M  main
-       \     /
-        E---F
-```
-
-Here, `M` represents the merge commit.
 
 ---
 
@@ -1296,35 +1191,57 @@ Instead, they follow a branch-based workflow.
 ---
 
 # Git & GitHub – Part 4: Pull Requests, Forking, Code Reviews & Team Collaboration
-1. GitHub Pull Requests (PR)
-What is a Pull Request?
+
+A complete guide to understanding Pull Requests, Forking, Code Reviews, Merge Conflicts, and real-world GitHub team collaboration workflows.
+
+## Table of Contents
+
+1. [GitHub Pull Requests (PR)](#1-github-pull-requests-pr)
+2. [Forking a Repository](#2-forking-a-repository)
+3. [Cloning a Forked Repository](#3-cloning-a-forked-repository)
+4. [Understanding Upstream Repository](#4-understanding-upstream-repository)
+5. [Code Reviews](#5-code-reviews)
+6. [Merging Pull Requests](#6-merging-pull-requests)
+7. [Resolving Merge Conflicts](#7-resolving-merge-conflicts)
+8. [Team Collaboration Workflow](#8-team-collaboration-workflow)
+9. [Important Git & GitHub Commands Cheat Sheet](#9-important-git--github-commands-cheat-sheet)
+10. [Git vs GitHub](#10-git-vs-github)
+11. [Important Interview Questions](#11-important-interview-questions)
+
+---
+
+# 1. GitHub Pull Requests (PR)
+
+## What is a Pull Request?
 
 A Pull Request (PR) is a feature of GitHub that allows developers to propose changes from one branch to another branch.
 
 It gives team members an opportunity to review, discuss, and approve code before merging it into the main branch.
 
-Why do we use Pull Requests?
-To submit new features.
-To fix bugs.
-To review code before merging.
-To discuss code changes with team members.
-To maintain code quality.
-To collaborate with other developers.
-Example
+### Why Do We Use Pull Requests?
+
+- To submit new features.
+- To fix bugs.
+- To review code before merging.
+- To discuss code changes with team members.
+- To maintain code quality.
+- To collaborate with other developers.
+
+### Example
 
 Suppose we have a project with the following branches:
 
-text
+```text
 main
   |
   |---- feature-login
   |
   |---- feature-signup
+```
 
+A developer works on the `feature-login` branch and completes the login functionality.
 
-A developer works on the feature-login branch and completes the login functionality.
-
-Now, the developer wants to merge these changes into the main branch.
+Now, the developer wants to merge these changes into the `main` branch.
 
 Instead of directly merging the code, the developer creates a Pull Request.
 
@@ -1332,63 +1249,87 @@ The team reviews the code and approves it.
 
 After approval, the changes are merged into the main branch.
 
-Steps to Create a Pull Request
+## Steps to Create a Pull Request
 
-Step 1: Create a new branch
+### Step 1: Create a New Branch
 
-bash
+```bash
 git checkout -b feature-login
+```
 
+### Step 2: Make Changes to Your Project
 
-Step 2: Make changes to your project.
+Develop the required feature or fix the bug.
 
-Step 3: Add and commit changes
+### Step 3: Add and Commit Changes
 
-bash
+```bash
 git add .
 git commit -m "Added login functionality"
+```
 
+### Step 4: Push Your Branch to GitHub
 
-Step 4: Push your branch to GitHub
-
-bash
+```bash
 git push origin feature-login
+```
 
+### Step 5: Create a Pull Request
 
-Step 5: Create a Pull Request
+1. Open your repository on GitHub.
+2. Go to the Pull Requests section.
+3. Click on New Pull Request or Compare & pull request.
+4. Select the base branch (`main`).
+5. Select the compare branch (`feature-login`).
+6. Add a title and description.
+7. Click Create Pull Request.
 
-Open your repository on GitHub.
-Go to the Pull Requests section.
-Click on New Pull Request.
-Select the base branch (main).
-Select the compare branch (feature-login).
-Add a title and description.
-Click Create Pull Request.
+**Understanding Base and Compare:**
 
-Step 6: Review and Merge
+- **Base:** The branch where you want to merge your changes.
+- **Compare:** The branch containing your changes.
+
+Example:
+
+```text
+Base: main
+Compare: feature-login
+```
+
+This means you are proposing to merge changes from `feature-login` into `main`.
+
+### Step 6: Review and Merge
 
 After reviewing the code, an authorized team member can approve and merge the Pull Request.
 
-2. Forking a Repository
-What is Forking?
+**Important:** Creating a Pull Request does not automatically merge your code. The PR must go through the required review and approval process.
+
+---
+
+# 2. Forking a Repository
+
+## What is Forking?
 
 Forking means creating your own copy of someone else's GitHub repository under your GitHub account.
 
 You can make changes to your fork without affecting the original repository.
 
-Why do we use Forking?
-To contribute to open-source projects.
-To experiment with someone else's code.
-To make changes without direct access to the original repository.
-To propose improvements to another developer's project.
-Example
+### Why Do We Use Forking?
+
+- To contribute to open-source projects.
+- To experiment with someone else's code.
+- To make changes without direct access to the original repository.
+- To propose improvements to another developer's project.
+
+### Example
 
 Suppose a developer has a repository:
 
-text
-Original Repository:
-github.com/developer/project
+**Original Repository:**
 
+```text
+github.com/developer/project
+```
 
 You want to contribute to this project.
 
@@ -1396,67 +1337,79 @@ You click the Fork button on GitHub.
 
 GitHub creates a copy under your account:
 
-text
-Forked Repository:
-github.com/your-username/project
+**Forked Repository:**
 
+```text
+github.com/your-username/project
+```
 
 Now you can work on your own copy.
 
-Steps to Fork a Repository
-Open the original GitHub repository.
-Click the Fork button.
-Select your GitHub account.
-GitHub creates a copy of the repository.
-Open your forked repository.
-Important Point
+## Steps to Fork a Repository
+
+1. Open the original GitHub repository.
+2. Click the Fork button.
+3. Select your GitHub account.
+4. GitHub creates a copy of the repository.
+5. Open your forked repository.
+
+### Important Point
 
 Forking is mainly used when you don't have direct write access to the original repository.
 
-3. Cloning a Forked Repository
-What is Cloning?
+---
+
+# 3. Cloning a Forked Repository
+
+## What is Cloning?
 
 Cloning means downloading a complete copy of a remote Git repository to your local computer.
 
 After forking a repository, you generally clone your fork to start working on it.
 
-Command
-bash
+### Clone Command
+
+```bash
 git clone https://github.com/your-username/project.git
+```
 
+### Move Into the Project Directory
 
-Move into the project directory:
-
-bash
+```bash
 cd project
+```
 
+### Check the Remote Repository
 
-Check the remote repository:
-
-bash
+```bash
 git remote -v
-
+```
 
 Example output:
 
-text
+```text
 origin  https://github.com/your-username/project.git (fetch)
 origin  https://github.com/your-username/project.git (push)
+```
 
+Here, `origin` represents your forked repository.
 
-Here, origin represents your forked repository.
+---
 
-4. Understanding Upstream Repository
-What is Upstream?
+# 4. Understanding Upstream Repository
+
+## What is Upstream?
 
 The original repository from which you created your fork is called the Upstream Repository.
 
 There are generally two important remote names when working with forks:
 
-origin – Your forked repository.
-upstream – The original repository.
-Example
-text
+- **origin:** Your forked repository.
+- **upstream:** The original repository.
+
+### Example
+
+```text
 Original Repository
        |
        | upstream
@@ -1468,167 +1421,201 @@ Your Forked Repository
        |
        v
 Your Local Computer
+```
 
-Add Upstream Remote
-bash
+## Add Upstream Remote
+
+```bash
 git remote add upstream https://github.com/original-owner/project.git
+```
 
+## Check Remote Repositories
 
-Check remote repositories:
-
-bash
+```bash
 git remote -v
+```
 
-Fetch Latest Changes from Upstream
-bash
+## Fetch Latest Changes from Upstream
+
+```bash
 git fetch upstream
+```
 
-Update Your Local Main Branch
-bash
+## Update Your Local Main Branch
+
+```bash
 git checkout main
 git merge upstream/main
+```
 
-Push Updated Main Branch to Your Fork
-bash
+## Push Updated Main Branch to Your Fork
+
+```bash
 git push origin main
-
+```
 
 Now your fork is updated with the latest changes from the original repository.
 
-5. Code Reviews
-What is Code Review?
+---
+
+# 5. Code Reviews
+
+## What is Code Review?
 
 Code Review is the process of checking another developer's code before merging it into the main branch.
 
 It helps identify bugs, improve code quality, and maintain coding standards.
 
-Why is Code Review Important?
-Finds bugs and errors.
-Improves code quality.
-Maintains coding standards.
-Improves security.
-Helps developers learn from each other.
-Makes code easier to understand and maintain.
-How to Review Code on GitHub?
-Open the repository.
-Go to the Pull Requests section.
-Open the Pull Request you want to review.
-Click the Files Changed tab.
-Check the code changes.
-Add comments wherever improvements are needed.
-Submit your review.
-Types of Code Review Decisions
+### Why is Code Review Important?
 
-1. Comment
+- Finds bugs and errors.
+- Improves code quality.
+- Maintains coding standards.
+- Improves security.
+- Helps developers learn from each other.
+- Makes code easier to understand and maintain.
+
+## How to Review Code on GitHub?
+
+1. Open the repository.
+2. Go to the Pull Requests section.
+3. Open the Pull Request you want to review.
+4. Click the Files Changed tab.
+5. Check the code changes.
+6. Add comments wherever improvements are needed.
+7. Submit your review.
+
+## Types of Code Review Decisions
+
+### 1. Comment
 
 You provide feedback without approving or rejecting the PR.
 
-2. Approve
+### 2. Approve
 
 You approve the proposed code changes.
 
-3. Request Changes
+### 3. Request Changes
 
 You request the developer to fix certain issues before merging.
 
-Important Git Command for Reviewing Changes
-bash
-git diff
+## Important Git Commands for Reviewing Changes
 
+### git diff
+
+```bash
+git diff
+```
 
 Shows changes between your working directory and the index.
 
-bash
-git diff --staged
+### git diff --staged
 
+```bash
+git diff --staged
+```
 
 Shows changes that are staged but not committed.
 
-bash
-git show
+### git show
 
+```bash
+git show
+```
 
 Displays details of the latest commit.
 
-6. Merging Pull Requests
-What is Merging?
+---
+
+# 6. Merging Pull Requests
+
+## What is Merging?
 
 Merging means combining changes from one branch into another branch.
 
-For example, merging feature-login into main.
+For example, merging `feature-login` into `main`.
 
-Merge Command
-bash
+## Merge Command
+
+```bash
 git checkout main
 git merge feature-login
+```
 
-Different Merge Methods on GitHub
+## Different Merge Methods on GitHub
 
-1. Merge Commit
+### 1. Merge Commit
 
 Combines changes and creates a merge commit. It preserves the branch history.
 
-2. Squash and Merge
+### 2. Squash and Merge
 
 Combines all commits from a Pull Request into a single commit.
 
-3. Rebase and Merge
+### 3. Rebase and Merge
 
 Replays commits from the feature branch on top of the base branch, creating a linear history.
 
-When to use them?
-Merge Commit: When you want to preserve the complete branch history.
-Squash and Merge: When you want a clean and simple commit history.
-Rebase and Merge: When you want a linear commit history.
-7. Resolving Merge Conflicts
-What is a Merge Conflict?
+## When to Use Them?
+
+| Merge Method | Purpose |
+|---|---|
+| Merge Commit | Preserve complete branch history. |
+| Squash and Merge | Maintain a clean and simple commit history. |
+| Rebase and Merge | Maintain a linear commit history. |
+
+---
+
+# 7. Resolving Merge Conflicts
+
+## What is a Merge Conflict?
 
 A merge conflict occurs when Git cannot automatically combine changes from different branches.
 
 It commonly happens when two developers modify the same lines of a file.
 
-Example
+### Example
 
 Developer A changes:
 
-text
+```text
 Welcome to GitHub
-
+```
 
 Developer B changes the same line:
 
-text
+```text
 Welcome to Git and GitHub
-
+```
 
 Git cannot automatically decide which version should be kept.
 
-How to Resolve Merge Conflicts?
+## How to Resolve Merge Conflicts?
 
-Step 1: Merge the branches
+### Step 1: Merge the Branches
 
-bash
+```bash
 git checkout main
 git merge feature-login
+```
 
+### Step 2: Check the Conflict
 
-Step 2: Check the conflict
-
-bash
+```bash
 git status
-
+```
 
 Git marks conflicting sections in the file:
 
-text
+```text
 <<<<<<< HEAD
 Welcome to GitHub
 =======
 Welcome to Git and GitHub
 >>>>>>> feature-login
+```
 
-
-Step 3: Open the conflicting file
+### Step 3: Open the Conflicting File
 
 Decide which changes to keep, or combine both versions.
 
@@ -1636,230 +1623,256 @@ Remove the conflict markers.
 
 For example:
 
-text
+```text
 Welcome to Git and GitHub
+```
 
+### Step 4: Add the Resolved File
 
-Step 4: Add the resolved file
-
-bash
+```bash
 git add .
+```
 
+### Step 5: Complete the Merge
 
-Step 5: Complete the merge
-
-bash
+```bash
 git commit -m "Resolved merge conflict"
-
+```
 
 Now the merge conflict is resolved.
 
-8. Team Collaboration Workflow
-How do developers work together using Git and GitHub?
+---
+
+# 8. Team Collaboration Workflow
+
+## How Do Developers Work Together Using Git and GitHub?
 
 In a team project, multiple developers work on different features simultaneously.
 
 Git and GitHub help manage their work without directly overwriting each other's code.
 
-Real-World Team Workflow
-text
-          GitHub Repository
-                 |
-                 |
-              main
-                 |
-        -------------------
-        |        |        |
-        v        v        v
-    Developer Developer Developer
-        A        B        C
-        |        |        |
-     Branch   Branch   Branch
-        |        |        |
-        v        v        v
-       PR       PR       PR
-        |        |        |
-        -------------------
-                 |
-                 v
-            Code Review
-                 |
-                 v
-              Approval
-                 |
-                 v
-               Merge
-                 |
-                 v
-          Updated Main Branch
+## Real-World Team Workflow
 
-Step-by-Step Team Workflow
+```text
+              GitHub Repository
+                      |
+                     main
+                      |
+          -------------------------
+          |           |           |
+          v           v           v
+      Developer   Developer   Developer
+          A           B           C
+          |           |           |
+        Branch      Branch      Branch
+          |           |           |
+          v           v           v
+          PR          PR          PR
+          |           |           |
+          -------------------------
+                      |
+                      v
+                 Code Review
+                      |
+                      v
+                   Approval
+                      |
+                      v
+                    Merge
+                      |
+                      v
+               Updated Main Branch
+```
 
-Step 1: Clone the Repository
+## Step-by-Step Team Workflow
 
-bash
+### Step 1: Clone the Repository
+
+```bash
 git clone https://github.com/company/project.git
 cd project
+```
 
+### Step 2: Get Latest Changes
 
-Step 2: Get Latest Changes
-
-bash
+```bash
 git pull origin main
+```
 
+### Step 3: Create Your Feature Branch
 
-Step 3: Create Your Feature Branch
-
-bash
+```bash
 git checkout -b feature-dashboard
+```
 
-
-Step 4: Make Changes
+### Step 4: Make Changes
 
 Work on your assigned feature.
 
-Step 5: Stage Changes
+### Step 5: Stage Changes
 
-bash
+```bash
 git add .
+```
 
+### Step 6: Commit Changes
 
-Step 6: Commit Changes
-
-bash
+```bash
 git commit -m "Added dashboard functionality"
+```
 
+### Step 7: Push Your Branch
 
-Step 7: Push Your Branch
-
-bash
+```bash
 git push -u origin feature-dashboard
+```
 
+### Step 8: Create a Pull Request
 
-Step 8: Create a Pull Request
+Create a PR from `feature-dashboard` to `main` on GitHub.
 
-Create a PR from feature-dashboard to main on GitHub.
-
-Step 9: Code Review
+### Step 9: Code Review
 
 Other team members review the code and provide feedback.
 
-Step 10: Make Requested Changes
+### Step 10: Make Requested Changes
 
 If changes are requested:
 
-bash
+```bash
 git add .
 git commit -m "Fixed review comments"
 git push origin feature-dashboard
-
+```
 
 The existing Pull Request gets updated automatically.
 
-Step 11: Merge Pull Request
+### Step 11: Merge Pull Request
 
-After approval, merge the PR into main.
+After approval, merge the PR into `main`.
 
-Step 12: Update Your Local Main Branch
+### Step 12: Update Your Local Main Branch
 
-bash
+```bash
 git checkout main
 git pull origin main
+```
 
+### Step 13: Delete Your Feature Branch (Optional)
 
-Step 13: Delete Your Feature Branch (Optional)
+Delete the local branch:
 
-bash
+```bash
 git branch -d feature-dashboard
-
+```
 
 Delete the remote branch:
 
-bash
+```bash
 git push origin --delete feature-dashboard
+```
 
-9. Important Git & GitHub Commands Cheat Sheet
-Command	Description
-git clone URL	Clone a repository
-git remote -v	View remote repositories
-git remote add upstream URL	Add original repository
-git fetch upstream	Fetch original repository changes
-git pull origin main	Pull latest changes
-git checkout -b branch-name	Create and switch branch
-git switch branch-name	Switch branch
-git add .	Stage all changes
-git commit -m "message"	Commit changes
-git push origin branch-name	Push branch to GitHub
-git merge branch-name	Merge a branch
-git diff	Compare changes
-git status	Check repository status
-git log --oneline	View commit history
-git branch -d branch-name	Delete local branch
-git push origin --delete branch-name	Delete remote branch
-10. Git vs GitHub
-Git	GitHub
-Git is a Version Control System.	GitHub is a cloud-based code hosting platform.
-Works locally on your computer.	Works online.
-Tracks code changes.	Hosts Git repositories.
-Manages branches and commits.	Provides Pull Requests and Code Reviews.
-Supports local merging.	Provides collaboration features.
-11. Important Interview Questions
+---
 
-Q1. What is a Pull Request?
+# 9. Important Git & GitHub Commands Cheat Sheet
+
+| Command | Description |
+|---|---|
+| `git clone URL` | Clone a repository |
+| `git remote -v` | View remote repositories |
+| `git remote add upstream URL` | Add original repository |
+| `git fetch upstream` | Fetch original repository changes |
+| `git pull origin main` | Pull latest changes |
+| `git checkout -b branch-name` | Create and switch branch |
+| `git switch branch-name` | Switch branch |
+| `git add .` | Stage all changes |
+| `git commit -m "message"` | Commit changes |
+| `git push origin branch-name` | Push branch to GitHub |
+| `git merge branch-name` | Merge a branch |
+| `git diff` | Compare changes |
+| `git status` | Check repository status |
+| `git log --oneline` | View commit history |
+| `git branch -d branch-name` | Delete local branch |
+| `git push origin --delete branch-name` | Delete remote branch |
+
+---
+
+# 10. Git vs GitHub
+
+| Git | GitHub |
+|---|---|
+| Git is a Version Control System. | GitHub is a cloud-based code hosting platform. |
+| Works locally on your computer. | Works online. |
+| Tracks code changes. | Hosts Git repositories. |
+| Manages branches and commits. | Provides Pull Requests and Code Reviews. |
+| Supports local merging. | Provides collaboration features. |
+
+---
+
+# 11. Important Interview Questions
+
+### Q1. What is a Pull Request?
 
 A Pull Request is a way to propose code changes from one branch to another branch for review and merging.
 
-Q2. What is Forking?
+### Q2. What is Forking?
 
 Forking means creating your own copy of someone else's repository on GitHub.
 
-Q3. What is the difference between Fork and Clone?
+### Q3. What is the difference between Fork and Clone?
 
 Fork creates a copy of a repository on your GitHub account, whereas Clone downloads a repository to your local computer.
 
-Q4. What is Upstream?
+### Q4. What is Upstream?
 
 Upstream is the original repository from which a fork was created.
 
-Q5. What is Code Review?
+### Q5. What is Code Review?
 
 Code Review is the process of checking code changes before merging them into the main branch.
 
-Q6. What is a Merge Conflict?
+### Q6. What is a Merge Conflict?
 
 A merge conflict occurs when Git cannot automatically combine changes from different branches.
 
-Q7. What is the difference between Fetch and Pull?
+### Q7. What is the difference between Fetch and Pull?
 
 Fetch downloads remote changes without integrating them into your current branch. Pull fetches changes and integrates them into your current branch.
 
-Q8. What is the difference between Origin and Upstream?
+### Q8. What is the difference between Origin and Upstream?
 
 Origin generally refers to your fork, while upstream refers to the original repository.
 
-Q9. What are the different ways to merge a Pull Request?
+### Q9. What are the different ways to merge a Pull Request?
 
-Merge Commit
-Squash and Merge
-Rebase and Merge
+- Merge Commit
+- Squash and Merge
+- Rebase and Merge
 
-Q10. Why do we use Pull Requests in team projects?
+### Q10. Why do we use Pull Requests in team projects?
 
 Pull Requests help developers review code, discuss changes, find bugs, and maintain code quality before merging.
 
-Conclusion
+---
+
+# Conclusion
 
 Git and GitHub make software development easier by providing version control, branch management, collaboration, and code review features.
 
 By understanding Pull Requests, Forking, Code Reviews, Merge Conflicts, and Team Collaboration, developers can work together efficiently on real-world projects.
 
-Remember:
+## Remember
 
-Git manages your code history.
-GitHub hosts your repositories.
-Branches help developers work independently.
-Pull Requests help developers propose changes.
-Code Reviews help maintain code quality.
-Merging combines changes.
-Forking helps developers contribute to open-source projects.
+- Git manages your code history.
+- GitHub hosts your repositories.
+- Branches help developers work independently.
+- Pull Requests help developers propose changes.
+- Code Reviews help maintain code quality.
+- Merging combines changes.
+- Forking helps developers contribute to open-source projects.
+
 ---
+
+**Happy Learning! 🚀**
+
+*Git & GitHub – Beginner to Advanced Learning Series*
