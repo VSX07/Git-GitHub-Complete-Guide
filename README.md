@@ -1213,39 +1213,6 @@ git push origin main
 
 ---
 
-# 26. Git Merge vs Git Rebase
-
-Both merge and rebase are used to integrate changes from different branches, but they handle project history differently.
-
-### Git Merge
-
-```bash
-git switch main
-git merge feature-login
-```
-
-**Description:** Combines changes from the feature branch into the current branch while preserving the existing branch history. It may create a merge commit.
-
-### Git Rebase
-
-```bash
-git switch feature-login
-git rebase main
-```
-
-**Description:** Reapplies the feature branch commits on top of the latest main branch commits.
-
-### Difference Between Merge and Rebase
-
-| Git Merge | Git Rebase |
-|---|---|
-| Combines branch histories. | Reapplies commits onto another base. |
-| Preserves existing commit ancestry. | Creates new commits with rewritten history. |
-| May create a merge commit. | Usually creates a linear history. |
-| Does not rewrite existing commits. | Rewrites the commits being replayed. |
-
-**Important:** Avoid rebasing commits that have already been shared with others unless your team has agreed on that workflow.
-
 ---
 
 # 27. Branch Workflow in Real-World Development
@@ -1530,67 +1497,6 @@ Here, `origin` represents your forked repository.
 
 ---
 
-# 4. Understanding Upstream Repository
-
-## What is Upstream?
-
-The original repository from which you created your fork is called the Upstream Repository.
-
-There are generally two important remote names when working with forks:
-
-- **origin:** Your forked repository.
-- **upstream:** The original repository.
-
-### Example
-
-```text
-Original Repository
-       |
-       | upstream
-       |
-       v
-Your Forked Repository
-       |
-       | origin
-       |
-       v
-Your Local Computer
-```
-
-## Add Upstream Remote
-
-```bash
-git remote add upstream https://github.com/original-owner/project.git
-```
-
-## Check Remote Repositories
-
-```bash
-git remote -v
-```
-
-## Fetch Latest Changes from Upstream
-
-```bash
-git fetch upstream
-```
-
-## Update Your Local Main Branch
-
-```bash
-git checkout main
-git merge upstream/main
-```
-
-## Push Updated Main Branch to Your Fork
-
-```bash
-git push origin main
-```
-
-Now your fork is updated with the latest changes from the original repository.
-
----
 
 # 5. Code Reviews
 
@@ -1943,51 +1849,6 @@ git push origin --delete feature-dashboard
 
 ---
 
-# 11. Important Interview Questions
-
-### Q1. What is a Pull Request?
-
-A Pull Request is a way to propose code changes from one branch to another branch for review and merging.
-
-### Q2. What is Forking?
-
-Forking means creating your own copy of someone else's repository on GitHub.
-
-### Q3. What is the difference between Fork and Clone?
-
-Fork creates a copy of a repository on your GitHub account, whereas Clone downloads a repository to your local computer.
-
-### Q4. What is Upstream?
-
-Upstream is the original repository from which a fork was created.
-
-### Q5. What is Code Review?
-
-Code Review is the process of checking code changes before merging them into the main branch.
-
-### Q6. What is a Merge Conflict?
-
-A merge conflict occurs when Git cannot automatically combine changes from different branches.
-
-### Q7. What is the difference between Fetch and Pull?
-
-Fetch downloads remote changes without integrating them into your current branch. Pull fetches changes and integrates them into your current branch.
-
-### Q8. What is the difference between Origin and Upstream?
-
-Origin generally refers to your fork, while upstream refers to the original repository.
-
-### Q9. What are the different ways to merge a Pull Request?
-
-- Merge Commit
-- Squash and Merge
-- Rebase and Merge
-
-### Q10. Why do we use Pull Requests in team projects?
-
-Pull Requests help developers review code, discuss changes, find bugs, and maintain code quality before merging.
-
----
 
 # Conclusion
 
@@ -2006,7 +1867,3 @@ By understanding Pull Requests, Forking, Code Reviews, Merge Conflicts, and Team
 - Forking helps developers contribute to open-source projects.
 
 ---
-
-**Happy Learning! 🚀**
-
-*Git & GitHub – Beginner to Advanced Learning Series*
